@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+models/
+data/processed/
+*.faiss
+.ipynb_checkpoints/
