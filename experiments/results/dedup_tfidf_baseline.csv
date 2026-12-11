@@ -1,0 +1,15 @@
+ngrams,pair,a,b,cosine
+"(1, 1)",TRUE dup (html vs pdf),AAPL_10K_FY2026.html,AAPL_10K_FY2026_duplicate.pdf,0.8
+"(1, 1)",year pair,AAPL_10K_FY2025.html,AAPL_10K_FY2026.html,0.929
+"(1, 1)",year pair,AMZN_10K_FY2023.html,AMZN_10K_FY2024.html,0.953
+"(1, 1)",year pair,MSFT_10K_FY2025.html,MSFT_10K_FY2026.html,0.943
+"(1, 1)",year pair,NVDA_10K_FY2025.html,NVDA_10K_FY2026.html,0.912
+"(1, 1)",year pair,TSLA_10K_FY2023.html,TSLA_10K_FY2024.html,0.944
+"(1, 1)",unrelated,AAPL_10K_FY2025.html,MSFT_10K_FY2025.html,0.602
+"(1, 2)",TRUE dup (html vs pdf),AAPL_10K_FY2026.html,AAPL_10K_FY2026_duplicate.pdf,0.665
+"(1, 2)",year pair,AAPL_10K_FY2025.html,AAPL_10K_FY2026.html,0.787
+"(1, 2)",year pair,AMZN_10K_FY2023.html,AMZN_10K_FY2024.html,0.851
+"(1, 2)",year pair,MSFT_10K_FY2025.html,MSFT_10K_FY2026.html,0.808
+"(1, 2)",year pair,NVDA_10K_FY2025.html,NVDA_10K_FY2026.html,0.779
+"(1, 2)",year pair,TSLA_10K_FY2023.html,TSLA_10K_FY2024.html,0.829
+"(1, 2)",unrelated,AAPL_10K_FY2025.html,MSFT_10K_FY2025.html,0.235
