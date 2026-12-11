@@ -65,12 +65,15 @@ def is_company_like(raw, normalized):
 
 
 # relation -> keywords (checked in this order; first match wins)
+# "competitor" is checked FIRST. Measured error: NVIDIA's 10-K says "Our current
+# competitors include: suppliers and licensors of ... GPUs ... such as AMD, Huawei,
+# and Intel". With supplied_by first, AMD/Intel/Alphabet became NVIDIA "suppliers".
 RELATIONS = [
+    ("competitor", ["compet"]),
     ("supplied_by", ["supplier", "foundr", "contract manufactur", "manufactured by",
                      "purchase memory", "sourced from", "suppl"]),
     ("acquired", ["acquire", "acquisition", "merger"]),
     ("invested_in", ["invest in", "investment in", "stake in"]),
-    ("competitor", ["compet"]),
     ("partner", ["partner", "collaborat", "alliance", "joint venture"]),
     ("customer", ["customer"]),
 ]
@@ -127,7 +130,10 @@ def extract(chunks, company_ticker):
                 text = normalize_org(ent.text) if ent.label_ == "ORG" else ent.text.strip()
                 entities.append((cid, text, ent.label_))
 
+        overlap = chunk.get("overlap_chars", 0)
         for sent in doc.sents:
+            if sent.start_char < overlap:      # repeated from the previous chunk (see chunking.py)
+                continue
             orgs = {normalize_org(e.text) for e in sent.ents
                     if e.label_ == "ORG" and is_company_like(e.text, normalize_org(e.text))}
             orgs = {o for o in orgs if o.lower() not in ORG_STOPLIST

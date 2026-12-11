@@ -80,15 +80,21 @@ class BM25:
         return [{**self.chunks[i], "score": round(v, 3), "rank": r + 1}
                 for r, (i, v) in enumerate(top)]
 
+    # Save the DATA (a plain dict), not the object. Pickling the object stores its
+    # class as "__main__.BM25" when built via `python src/bm25.py build`, and then
+    # loading fails from any other script (AttributeError: Can't get attribute 'BM25').
     def save(self, path=INDEX_PATH):
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "wb") as f:
-            pickle.dump(self, f)
+            pickle.dump(self.__dict__, f)
 
     @staticmethod
     def load(path=INDEX_PATH):
         with open(path, "rb") as f:
-            return pickle.load(f)
+            state = pickle.load(f)
+        obj = BM25.__new__(BM25)
+        obj.__dict__.update(state)
+        return obj
 
 
 if __name__ == "__main__":
