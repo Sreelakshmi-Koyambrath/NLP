@@ -87,3 +87,21 @@ def add_document(con, meta, chunks, entities=(), relations=()):
     con.executemany("INSERT INTO entities VALUES (?,?,?)", entities)
     con.executemany("INSERT INTO relations VALUES (?,?,?,?,?)", relations)
     con.commit()
+
+
+def load_chunks(con, include_near_dups=False):
+    """
+    All chunks with their document metadata, for building retrieval indexes.
+    Near-duplicate documents are left out by default: otherwise the same passage
+    is returned twice (HTML + PDF copy) and wastes top-k slots.
+    """
+    sql = """
+        SELECT c.chunk_id, c.text, c.page, c.chunk_no,
+               d.name, d.company, d.fiscal_year, d.doc_type
+        FROM chunks c JOIN documents d ON c.doc_id = d.doc_id
+    """
+    if not include_near_dups:
+        sql += " WHERE d.near_dup_of IS NULL"
+    sql += " ORDER BY d.name, c.chunk_no"
+    cols = ["chunk_id", "text", "page", "chunk_no", "doc", "company", "fiscal_year", "doc_type"]
+    return [dict(zip(cols, row)) for row in con.execute(sql)]

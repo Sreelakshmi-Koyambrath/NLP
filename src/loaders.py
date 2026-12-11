@@ -78,25 +78,73 @@ def load_pdf(path):
 
 
 # ---------------------------------------------------------------- CSV
+# Readable names, so lexical search matches how people ask:
+# "Apple net income" must hit the row  company=AAPL, metric=NetIncomeLoss.
+COMPANY_NAMES = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA",
+                 "TSLA": "Tesla", "AMZN": "Amazon"}
+METRIC_NAMES = {
+    "Revenues": "total revenue",
+    "RevenueFromContractWithCustomerExcludingAssessedTax": "revenue (net sales)",
+    "NetIncomeLoss": "net income",
+    "OperatingIncomeLoss": "operating income",
+    "ResearchAndDevelopmentExpense": "research and development (R&D) expense",
+    "Assets": "total assets",
+    "EarningsPerShareDiluted": "diluted earnings per share (EPS)",
+}
+
+
+def clean_facts(df):
+    """
+    Fix two XBRL traps before turning facts into sentences.
+
+    1. A 10-K also contains QUARTERLY figures and figures from earlier years
+       (comparatives). Keep only annual periods (350-380 days) and point-in-time
+       values (balance-sheet items such as total assets, no period_start).
+    2. The same fact appears in several filings (this year's 10-K and next year's
+       as a comparative, sometimes restated). Keep one row per (metric, period):
+       the most recently FILED value, because a restatement replaces the old one.
+
+    fiscal_year is then taken from period_end. The SEC 'fy' field is the fiscal
+    year of the FILING, not of the period, so a 2023 comparative in the FY2025
+    10-K is labelled 2025 there. Using the period end year is correct for our 5
+    companies (Apple Sep, Microsoft Jun, NVIDIA late Jan, Tesla/Amazon Dec).
+    """
+    df = df.copy()
+    start = pd.to_datetime(df["period_start"], errors="coerce")
+    end = pd.to_datetime(df["period_end"], errors="coerce")
+    days = (end - start).dt.days
+    annual = days.between(350, 380)
+    instant = start.isna()
+    df = df[(annual | instant) & (df["form"] == "10-K")]
+    df = (df.sort_values("filed")
+            .drop_duplicates(subset=["metric", "period_end", "period_start"], keep="last"))
+    df["fiscal_year"] = pd.to_datetime(df["period_end"]).dt.year
+    return df.sort_values(["fiscal_year", "metric"], ascending=[False, True])
+
+
 def load_csv(path):
     """
-    XBRL facts CSV -> sentences, one per row.
+    XBRL facts CSV -> sentences, one per fact.
     Why sentences? So the same text retrievers (BM25, embeddings) can search
     numbers too, e.g. 'What was Apple's net income in fiscal 2025?'
+    The filing date is used for de-duplication but left out of the sentence:
+    its year (e.g. 'filed 2025-11-01') would wrongly match 'fiscal 2025' queries.
     """
-    df = pd.read_csv(path)
+    df = clean_facts(pd.read_csv(path))
     lines = []
     for r in df.itertuples(index=False):
-        period = f"{r.period_start} to {r.period_end}" if isinstance(r.period_start, str) \
-            else f"as of {r.period_end}"
-        lines.append(
-            f"{r.company} reported {r.metric} of {r.value:,.2f} {r.unit} "
-            f"for the period {period} (form {r.form}, filed {r.filed}, "
-            f"fiscal year {r.fiscal_year})."
-        )
-    # Group 20 facts per 'page' so one CSV does not become thousands of tiny pages.
-    return [{"text": "\n".join(lines[i:i + 20]), "page": i // 20 + 1}
-            for i in range(0, len(lines), 20)]
+        period = (f"in fiscal year {r.fiscal_year} (period {r.period_start} to {r.period_end})"
+                  if isinstance(r.period_start, str)
+                  else f"at the end of fiscal year {r.fiscal_year} (as of {r.period_end})")
+        name = COMPANY_NAMES.get(r.company, r.company)
+        metric = METRIC_NAMES.get(r.metric, r.metric)
+        lines.append(f"{name} ({r.company}) reported {metric} of {r.value:,.2f} {r.unit} "
+                     f"{period}, source: form {r.form}.")
+    # ONE fact per page -> one fact per chunk. Packing many facts into one chunk
+    # made BM25 return a chunk full of OTHER facts (measured: "Apple net income
+    # fiscal 2025" returned a chunk starting with total assets FY2026).
+    # 'page' = fact number (row in the cleaned table), so citations still point somewhere.
+    return [{"text": line, "page": i + 1} for i, line in enumerate(lines)]
 
 
 # ---------------------------------------------------------------- dispatcher
