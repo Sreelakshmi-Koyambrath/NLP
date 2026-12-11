@@ -23,7 +23,7 @@ NLI_MODEL = "cross-encoder/nli-deberta-v3-small"
 LABELS = {
     "an annual report (10-K filing)": "10-K",
     "a sustainability or environmental report": "sustainability_report",
-    "a table of financial figures": "financial_data",
+    "a list of reported financial numbers (structured XBRL data)": "financial_data",
     "a press release or news article": "press_release",
 }
 

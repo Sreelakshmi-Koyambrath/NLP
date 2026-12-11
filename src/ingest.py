@@ -55,10 +55,15 @@ def ingest_file(con, dedup_index, path):
 
     # Near-duplicate check against all documents already stored.
     full_text = "\n".join(p["text"] for p in pages)
-    mh = make_minhash(full_text)
-    dup_of, dup_score, closest, closest_score = dedup_index.check(mh)
+    mh, n_shingles = make_minhash(full_text)
+    dup_of, dup_score, closest, closest_score = dedup_index.check(mh, n_shingles)
 
-    doc_type, type_score = classify_document(chunks)
+    # Hybrid classification: structured files get a rule, the rest the NLI model.
+    # (Zero-shot alone labelled all 5 CSVs as press releases: 21/26 correct.)
+    if fmt == "csv":
+        doc_type, type_score = "financial_data", 1.0
+    else:
+        doc_type, type_score = classify_document(chunks)
 
     # NER + relations (skip CSV: it is numbers we generated ourselves).
     entities, relations = ([], []) if fmt == "csv" else extract(chunks, company)
@@ -71,7 +76,7 @@ def ingest_file(con, dedup_index, path):
         "closest_doc": closest, "closest_score": closest_score,
     }
     add_document(con, meta, chunks, entities, relations)
-    dedup_index.add(path.name, mh)
+    dedup_index.add(path.name, mh, n_shingles)
 
     dup_note = f" | NEAR-DUPLICATE of {dup_of} ({dup_score})" if dup_of else ""
     print(f"added {path.name}: {len(chunks)} chunks | type={doc_type} ({type_score}) | "
