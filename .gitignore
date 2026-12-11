@@ -4,3 +4,4 @@ models/
 data/processed/
 *.faiss
 .ipynb_checkpoints/
+data/raw/pdf/
