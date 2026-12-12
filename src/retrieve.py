@@ -9,7 +9,8 @@ Three retrievers, each strong on a different query type (measured in step 1-3):
 
 Router (rule-based, every decision is explained in 'reason'):
   1. Parse the query: company, fiscal year, financial metric, relation words.
-  2. relationship : a known company + relation words -> graph + dense, fused
+  2. relationship : entity-seeking question (who / which companies ...) + a known
+                     company + relation words -> graph + dense, fused
      numeric      : a financial metric word        -> bm25 + dense, fused, then
                                                       chunks of the asked year first
      semantic     : everything else                -> bm25 + dense, fused
@@ -41,6 +42,21 @@ NAME_TO_TICKER.update({"aws": "AMZN", "amazon web services": "AMZN"})
 METRIC_WORDS = ["revenue", "net sales", "sales", "net income", "profit", "earnings",
                 "operating income", "eps", "earnings per share", "r&d",
                 "research and development", "total assets", "assets"]
+
+
+# ------------------------------------------------------------------ intent
+# A relationship question asks for ENTITIES: "Who supplies X?", "Which companies ...?",
+# "What media company did Amazon acquire?". Measured on the dev set: matching relation
+# WORDS alone sent "...across its products and supply chain", "...responsible sourcing
+# of its suppliers" and "...competition in its markets" to the graph, where plain hybrid
+# search did better. The graph route now also needs this entity-seeking pattern.
+ENTITY_WORDS = (r"compan(?:y|ies)|firms?|suppliers?|manufacturers?|foundr(?:y|ies)|"
+                r"competitors?|partners?|customers?|investors?|vendors?")
+ENTITY_INTENT = re.compile(rf"^\s*who\b|\b(?:who|whom|which|what)\b[^?.]{{0,40}}\b(?:{ENTITY_WORDS})\b", re.I)
+
+
+def entity_intent(query):
+    return bool(ENTITY_INTENT.search(query))
 
 
 # ------------------------------------------------------------------ parsing
@@ -85,6 +101,7 @@ class Retriever:
         self.bm25 = BM25.load()
         self.dense = DenseIndex.load()
         self.graph = GraphRetriever(con, self.bm25.chunks)
+        self.graph_weight = 2.0      # fusion weight of the graph list on relationship routes
 
     def single(self, method, query, k=5, company=None):
         """One retriever only. Used by the UI 'compare retrievers' view and the baselines."""
@@ -94,7 +111,7 @@ class Retriever:
     def route(self, query):
         p = parse_query(query)
         graph_ents = entities_in(query, self.graph.g)
-        if p["relations"] and graph_ents and not p["metric"]:
+        if p["relations"] and graph_ents and not p["metric"] and entity_intent(query):
             return "relationship", p, (f"relation words {p['relations']} + known entities "
                                        f"{sorted(graph_ents)} -> graph + dense")
         if p["metric"]:
@@ -122,11 +139,12 @@ class Retriever:
         lists = {"bm25": self.bm25.search(query, pool, company),
                  "dense": self.dense.search(query, pool, company)}
         weights = {}
-        if route == "relationship":
+        if route == "relationship" and self.graph_weight > 0:
             lists["graph"] = self.graph.search(query, pool)        # graph may cross companies
-            # A graph hit is direct evidence of the asked relation, so it counts double.
+            # A graph hit is direct evidence of the asked relation, so it counts more.
             # (Unweighted, a graph #1 lost to chunks ranked by both bm25 and dense.)
-            weights = {"graph": 2.0}
+            # The value 2.0 was a first guess: experiments/graph_weight_sweep.py measures it.
+            weights = {"graph": self.graph_weight}
         fused = rrf(lists, k=pool, weights=weights)
 
         if route == "numeric" and p["years"]:
