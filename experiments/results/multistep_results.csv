@@ -1,0 +1,7 @@
+kind,n,single_All@10,multi_All@10,single_Recall@10,multi_Recall@10,plan_ok,answer_ok
+argmax5,3,0.67,1.0,0.8,1.0,1.0,1.0
+compare,5,1.0,1.0,1.0,1.0,1.0,1.0
+growth,5,0.0,1.0,0.5,1.0,1.0,1.0
+latest,3,0.0,1.0,0.33,1.0,1.0,1.0
+ratio,3,1.0,1.0,1.0,1.0,1.0,1.0
+ALL,19,0.53,1.0,0.73,1.0,1.0,1.0
