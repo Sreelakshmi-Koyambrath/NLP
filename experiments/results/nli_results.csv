@@ -1,0 +1,4 @@
+system,overall,seconds,contra_big,contra_small,entail_exact,entail_rounded,neutral_company,neutral_metric,neutral_year
+number_rule,0.993,0.0,0.98,0.98,1.0,1.0,1.0,1.0,1.0
+nli_small,0.582,3.9,0.98,0.48,1.0,0.98,0.2,0.18,0.28
+nli_base,0.771,115.0,1.0,1.0,1.0,1.0,0.28,0.5,0.62
