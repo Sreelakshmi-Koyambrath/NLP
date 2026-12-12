@@ -1,0 +1,7 @@
+system,test_set,n,accuracy,macro_F1,train_seconds
+tfidf_logreg,val,198,1.0,1.0,0.03
+tfidf_logreg,real,50,0.94,0.941,0.03
+distilbert,val,198,1.0,1.0,42.7
+distilbert,real,50,0.9,0.894,42.7
+rule_router,val,198,0.939,0.939,0.0
+rule_router,real,50,0.9,0.879,0.0

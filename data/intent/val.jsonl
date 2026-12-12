@@ -1,0 +1,198 @@
+{"question": "Which partners are mentioned for both Tesla and Amazon?", "label": "relationship"}
+{"question": "How does Amazon manage recycling of devices in its operations?", "label": "semantic"}
+{"question": "Calculate NVDA's operating income divided by revenue for 2026.", "label": "numeric"}
+{"question": "Which companies are Tesla's main partners?", "label": "relationship"}
+{"question": "Why does Amazon consider human rights due diligence important?", "label": "semantic"}
+{"question": "What was Tesla's earnings per share in 2025?", "label": "numeric"}
+{"question": "Who does Tesla rely on for manufacturing?", "label": "relationship"}
+{"question": "Compare MSFT and AMZN diluted EPS in FY2025.", "label": "numeric"}
+{"question": "What commitments has Amazon made on packaging materials?", "label": "semantic"}
+{"question": "What companies are named as partners of Tesla?", "label": "relationship"}
+{"question": "Which manufacturers are mentioned for both NVIDIA and NVIDIA?", "label": "relationship"}
+{"question": "Was TSLA's profit higher than AAPL's in 2023?", "label": "numeric"}
+{"question": "What were MSFT's profit for FY2025 in millions?", "label": "numeric"}
+{"question": "Who are Apple's investors?", "label": "relationship"}
+{"question": "Which company had the highest total revenue in FY2025?", "label": "numeric"}
+{"question": "What does Microsoft say about scope 3 emissions?", "label": "semantic"}
+{"question": "How does Microsoft approach responsible sourcing of minerals?", "label": "semantic"}
+{"question": "What were Microsoft's operating profit for fiscal 2025 in millions?", "label": "numeric"}
+{"question": "What commitments has Apple made on its sustainability strategy?", "label": "semantic"}
+{"question": "What is Apple's goal for responsible sourcing of minerals and by when?", "label": "semantic"}
+{"question": "Which companies partner with Microsoft?", "label": "relationship"}
+{"question": "How is Apple addressing energy efficiency of AI hardware?", "label": "semantic"}
+{"question": "Why does Tesla consider recycling of devices important?", "label": "semantic"}
+{"question": "What are the main points of Amazon's report on renewable energy use?", "label": "semantic"}
+{"question": "Describe Apple's data privacy practices.", "label": "semantic"}
+{"question": "What were AAPL's operating income for fiscal 2025 in millions?", "label": "numeric"}
+{"question": "What vendors does NVIDIA depend on?", "label": "relationship"}
+{"question": "What was AMZN's earnings per share in 2024?", "label": "numeric"}
+{"question": "How does Tesla manage the risks of supply chain disruption in its operations?", "label": "semantic"}
+{"question": "What steps is NVIDIA taking regarding diversity and inclusion?", "label": "semantic"}
+{"question": "Which companies does NVIDIA list as partners?", "label": "relationship"}
+{"question": "What companies are named as customers of Amazon?", "label": "relationship"}
+{"question": "What is the percentage growth in Apple's research and development spending from FY2025 to 2025?", "label": "numeric"}
+{"question": "Does Amazon have a policy on water usage in data centers?", "label": "semantic"}
+{"question": "Name the investors of Amazon.", "label": "relationship"}
+{"question": "Which customers are mentioned for both Microsoft and Microsoft?", "label": "relationship"}
+{"question": "Which foundries make NVIDIA's GPUs?", "label": "relationship"}
+{"question": "Which suppliers are mentioned for both Microsoft and Microsoft?", "label": "relationship"}
+{"question": "Which partners are mentioned for both Amazon and Apple?", "label": "relationship"}
+{"question": "Does Microsoft have a policy on supplier code of conduct?", "label": "semantic"}
+{"question": "Who sells to NVIDIA?", "label": "relationship"}
+{"question": "How did Microsoft's profit change between 2026 and 2023?", "label": "numeric"}
+{"question": "Who are the major customers of NVIDIA?", "label": "relationship"}
+{"question": "Who are Apple's suppliers?", "label": "relationship"}
+{"question": "How is Microsoft addressing employee safety programs?", "label": "semantic"}
+{"question": "Who are Microsoft's competitors?", "label": "relationship"}
+{"question": "Explain recycling of devices at Apple.", "label": "semantic"}
+{"question": "Why does Tesla consider packaging materials important?", "label": "semantic"}
+{"question": "Explain supplier code of conduct at Tesla.", "label": "semantic"}
+{"question": "Was Amazon's operating profit higher than Microsoft's in fiscal year 2026?", "label": "numeric"}
+{"question": "Summarise what Microsoft reports about its approach to AI ethics.", "label": "semantic"}
+{"question": "Which competitors are mentioned for both Microsoft and Amazon?", "label": "relationship"}
+{"question": "Tesla research and development spending 2025", "label": "numeric"}
+{"question": "Explain human rights due diligence at Tesla.", "label": "semantic"}
+{"question": "How did NVDA's net income change between 2025 and 2024?", "label": "numeric"}
+{"question": "How does Tesla approach the risks of supply chain disruption?", "label": "semantic"}
+{"question": "NVDA reported total assets of how many dollars in 2023?", "label": "numeric"}
+{"question": "Which companies does Amazon list as investors?", "label": "relationship"}
+{"question": "Which suppliers are mentioned for both NVIDIA and Tesla?", "label": "relationship"}
+{"question": "Which media company did Microsoft buy?", "label": "relationship"}
+{"question": "Describe Microsoft's the risks of supply chain disruption.", "label": "semantic"}
+{"question": "Explain its net zero target at Amazon.", "label": "semantic"}
+{"question": "Calculate NVDA's operating profit divided by revenue for fiscal year 2026.", "label": "numeric"}
+{"question": "Which companies are Apple's main customers?", "label": "relationship"}
+{"question": "What are the main points of Tesla's report on its approach to AI ethics?", "label": "semantic"}
+{"question": "What were TSLA's diluted EPS for 2026 in millions?", "label": "numeric"}
+{"question": "How does Microsoft approach export control risks?", "label": "semantic"}
+{"question": "How large was AAPL's total revenue last fiscal year?", "label": "numeric"}
+{"question": "How does NVIDIA manage recycling of devices in its operations?", "label": "semantic"}
+{"question": "Was Tesla's research and development spending higher than NVDA's in fiscal 2025?", "label": "numeric"}
+{"question": "Which company had the highest revenue in 2024?", "label": "numeric"}
+{"question": "How does Apple approach export control risks?", "label": "semantic"}
+{"question": "Summarise what Apple reports about waste reduction.", "label": "semantic"}
+{"question": "Name the manufacturers of NVIDIA.", "label": "relationship"}
+{"question": "Which company had the highest operating profit in fiscal 2025?", "label": "numeric"}
+{"question": "Give me TSLA's diluted EPS.", "label": "numeric"}
+{"question": "Total research and development spending for MSFT, 2026, in USD?", "label": "numeric"}
+{"question": "How does Microsoft describe recycling of devices?", "label": "semantic"}
+{"question": "How much earnings per share did AAPL report for FY2025?", "label": "numeric"}
+{"question": "Which customers are mentioned for both Apple and Amazon?", "label": "relationship"}
+{"question": "Which companies are Tesla's main suppliers?", "label": "relationship"}
+{"question": "Why does Microsoft consider carbon neutrality goals important?", "label": "semantic"}
+{"question": "Who are Tesla's manufacturers?", "label": "relationship"}
+{"question": "Who competes with Amazon?", "label": "relationship"}
+{"question": "Name the suppliers of Microsoft.", "label": "relationship"}
+{"question": "What commitments has Microsoft made on its approach to AI ethics?", "label": "semantic"}
+{"question": "Which companies does Tesla list as customers?", "label": "relationship"}
+{"question": "Which company had the highest operating profit in FY2024?", "label": "numeric"}
+{"question": "How does Microsoft approach competition in its markets?", "label": "semantic"}
+{"question": "Who supplies NVIDIA?", "label": "relationship"}
+{"question": "What was Apple's net sales in FY2025?", "label": "numeric"}
+{"question": "How did Microsoft's R&D expense change between 2023 and FY2025?", "label": "numeric"}
+{"question": "Which firms manufacture NVIDIA's products?", "label": "relationship"}
+{"question": "How does Tesla approach its plans for clean electricity?", "label": "semantic"}
+{"question": "Which customers are mentioned for both Apple and NVIDIA?", "label": "relationship"}
+{"question": "Which investors are mentioned for both Amazon and Amazon?", "label": "relationship"}
+{"question": "How does Microsoft ensure responsible sourcing with its suppliers?", "label": "semantic"}
+{"question": "What steps is Apple taking regarding climate risk disclosures?", "label": "semantic"}
+{"question": "What steps is NVIDIA taking regarding data privacy practices?", "label": "semantic"}
+{"question": "How much revenue did Amazon report for 2023?", "label": "numeric"}
+{"question": "Was Apple's total revenue higher than AAPL's in 2023?", "label": "numeric"}
+{"question": "Which competitors are mentioned for both Apple and Tesla?", "label": "relationship"}
+{"question": "Which companies are Amazon's main customers?", "label": "relationship"}
+{"question": "Does Microsoft have a policy on energy efficiency of AI hardware?", "label": "semantic"}
+{"question": "Name the partners of Amazon.", "label": "relationship"}
+{"question": "What risks does Microsoft describe related to employee safety programs?", "label": "semantic"}
+{"question": "Calculate AAPL's total assets divided by revenue for 2025.", "label": "numeric"}
+{"question": "What steps is Microsoft taking regarding battery recycling?", "label": "semantic"}
+{"question": "What does NVIDIA expect from suppliers on emissions?", "label": "semantic"}
+{"question": "Calculate NVIDIA's revenue divided by revenue for 2026.", "label": "numeric"}
+{"question": "Which companies are Apple's main competitors?", "label": "relationship"}
+{"question": "Who fabricates for Apple?", "label": "relationship"}
+{"question": "How does Apple ensure responsible sourcing with its suppliers?", "label": "semantic"}
+{"question": "Name the investors of Microsoft.", "label": "relationship"}
+{"question": "Who are Apple's competitors?", "label": "relationship"}
+{"question": "Which customers are mentioned for both NVIDIA and Microsoft?", "label": "relationship"}
+{"question": "Was NVDA's net income higher than Microsoft's in fiscal year 2026?", "label": "numeric"}
+{"question": "Who are Tesla's partners?", "label": "relationship"}
+{"question": "Give me Tesla's net sales.", "label": "numeric"}
+{"question": "What is the percentage growth in NVIDIA's total assets from 2026 to 2024?", "label": "numeric"}
+{"question": "What is the percentage growth in NVIDIA's profit from fiscal year 2026 to fiscal year 2026?", "label": "numeric"}
+{"question": "Which company had the highest revenue in 2025?", "label": "numeric"}
+{"question": "How does NVIDIA manage water usage in data centers in its operations?", "label": "semantic"}
+{"question": "Which investors are mentioned for both Amazon and NVIDIA?", "label": "relationship"}
+{"question": "How does NVIDIA describe waste reduction?", "label": "semantic"}
+{"question": "Who does Apple rely on for manufacturing?", "label": "relationship"}
+{"question": "What risks does Tesla describe related to circular economy efforts?", "label": "semantic"}
+{"question": "How does NVIDIA approach employee safety programs?", "label": "semantic"}
+{"question": "Total operating income for AAPL, FY2025, in USD?", "label": "numeric"}
+{"question": "What were NVDA's diluted EPS for 2023 in millions?", "label": "numeric"}
+{"question": "AAPL reported operating income of how many dollars in FY2024?", "label": "numeric"}
+{"question": "NVIDIA reported operating profit of how many dollars in 2026?", "label": "numeric"}
+{"question": "NVDA reported R&D expense of how many dollars in FY2025?", "label": "numeric"}
+{"question": "How does Amazon manage responsible sourcing of minerals in its operations?", "label": "semantic"}
+{"question": "Total total assets for NVDA, 2023, in USD?", "label": "numeric"}
+{"question": "what is Apple diluted EPS fy26", "label": "numeric"}
+{"question": "Which companies are Amazon's main partners?", "label": "relationship"}
+{"question": "Which manufacturers are mentioned for both Amazon and Microsoft?", "label": "relationship"}
+{"question": "Which customers are mentioned for both Tesla and Apple?", "label": "relationship"}
+{"question": "How much net income did NVIDIA report for 2023?", "label": "numeric"}
+{"question": "Compare Tesla and Microsoft total revenue in fiscal year 2026.", "label": "numeric"}
+{"question": "Summarise what Tesla reports about renewable energy use.", "label": "semantic"}
+{"question": "How did AMZN's profit change between 2024 and FY2024?", "label": "numeric"}
+{"question": "Compare AAPL and MSFT R&D expense in 2026.", "label": "numeric"}
+{"question": "Why does Amazon consider circular economy efforts important?", "label": "semantic"}
+{"question": "Give me NVDA's revenue.", "label": "numeric"}
+{"question": "How large was NVIDIA's research and development spending last fiscal year?", "label": "numeric"}
+{"question": "Who sells to Apple?", "label": "relationship"}
+{"question": "Who invested in Apple?", "label": "relationship"}
+{"question": "What were Amazon's operating income for 2023 in millions?", "label": "numeric"}
+{"question": "Compare NVDA and NVIDIA revenue in 2025.", "label": "numeric"}
+{"question": "Which companies are NVIDIA's main investors?", "label": "relationship"}
+{"question": "Which companies does Apple list as investors?", "label": "relationship"}
+{"question": "What companies are named as investors of Microsoft?", "label": "relationship"}
+{"question": "How did TSLA's profit change between fiscal year 2026 and 2023?", "label": "numeric"}
+{"question": "Name the manufacturers of Apple.", "label": "relationship"}
+{"question": "Which company had the highest profit in fiscal 2025?", "label": "numeric"}
+{"question": "Which companies are NVIDIA's main manufacturers?", "label": "relationship"}
+{"question": "What is the percentage growth in Apple's diluted EPS from 2023 to FY2024?", "label": "numeric"}
+{"question": "What are the main points of Amazon's report on environmental impact of its products?", "label": "semantic"}
+{"question": "What companies are named as manufacturers of Tesla?", "label": "relationship"}
+{"question": "What vendors does Microsoft depend on?", "label": "relationship"}
+{"question": "Does Apple have a policy on circular economy efforts?", "label": "semantic"}
+{"question": "What does Amazon say about battery recycling?", "label": "semantic"}
+{"question": "What is Amazon's goal for waste reduction and by when?", "label": "semantic"}
+{"question": "Who are the major customers of Tesla?", "label": "relationship"}
+{"question": "Which companies are Apple's main manufacturers?", "label": "relationship"}
+{"question": "Does Apple have a policy on diversity and inclusion?", "label": "semantic"}
+{"question": "Which investors are mentioned for both Microsoft and Tesla?", "label": "relationship"}
+{"question": "How does Microsoft describe the risks of supply chain disruption?", "label": "semantic"}
+{"question": "What companies does Amazon compete with in cloud services?", "label": "relationship"}
+{"question": "How much total assets did MSFT report for 2024?", "label": "numeric"}
+{"question": "Which companies does Microsoft list as competitors?", "label": "relationship"}
+{"question": "What are the main points of NVIDIA's report on the risks of supply chain disruption?", "label": "semantic"}
+{"question": "What were AAPL's profit for 2023 in millions?", "label": "numeric"}
+{"question": "How did AMZN's R&D expense change between 2023 and 2024?", "label": "numeric"}
+{"question": "Which investors are mentioned for both NVIDIA and Microsoft?", "label": "relationship"}
+{"question": "Summarise what Amazon reports about environmental impact of its products.", "label": "semantic"}
+{"question": "What risks does Amazon describe related to water usage in data centers?", "label": "semantic"}
+{"question": "Amazon net income 2024", "label": "numeric"}
+{"question": "Who invested in Tesla?", "label": "relationship"}
+{"question": "Give me TSLA's net sales.", "label": "numeric"}
+{"question": "Why does Amazon consider data privacy practices important?", "label": "semantic"}
+{"question": "Who supplies chips to Tesla?", "label": "relationship"}
+{"question": "Give me AAPL's diluted EPS.", "label": "numeric"}
+{"question": "Tesla operating income FY2025", "label": "numeric"}
+{"question": "What were AAPL's net sales for 2025 in millions?", "label": "numeric"}
+{"question": "What companies are named as suppliers of Microsoft?", "label": "relationship"}
+{"question": "By how much did operating profit rise at Tesla in fiscal 2025?", "label": "numeric"}
+{"question": "Why does Tesla consider competition in its markets important?", "label": "semantic"}
+{"question": "How is Tesla addressing the risks of supply chain disruption?", "label": "semantic"}
+{"question": "Which company had the highest R&D expense in 2023?", "label": "numeric"}
+{"question": "What was NVDA's net income in FY2024?", "label": "numeric"}
+{"question": "How does Microsoft approach environmental impact of its products?", "label": "semantic"}
+{"question": "How does Amazon manage renewable energy use in its operations?", "label": "semantic"}
+{"question": "How does Apple describe its approach to AI ethics?", "label": "semantic"}
+{"question": "Why does Microsoft consider its net zero target important?", "label": "semantic"}
+{"question": "How much total revenue did Tesla report for FY2025?", "label": "numeric"}
