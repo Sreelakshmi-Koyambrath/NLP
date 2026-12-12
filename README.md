@@ -1,4 +1,4 @@
-# Intelligent Multi-Document Investigation System
+﻿# Intelligent Multi-Document Investigation System
 
 Ask questions about company filings. The system finds the evidence, answers, and checks its own answer.
 Domain: SEC EDGAR filings of five companies (Apple, Microsoft, NVIDIA, Tesla, Amazon).
@@ -31,7 +31,7 @@ Architecture diagram: `reports/architecture.md`.
 
 ## Install
 
-Tested on Windows 11, Python 3.12, NVIDIA RTX 5070 laptop GPU. **[CONFIRM: fresh-install test done?]**
+Tested on Windows 11, Python 3.12, NVIDIA RTX 5070 laptop GPU. Fresh-install test passed on 12 Dec 2026: new clone, new venv, pip install -r requirements.txt, then ingest, index build and app. It ran on CPU only (dense index build about 2.5 minutes). GPU users: install the CUDA build of PyTorch from pytorch.org first; without it everything still runs on the CPU. The Ask, Compare retrievers and Documents tabs were all tested on 12 Dec 2026.
 
 ```powershell
 python -m venv .venv
@@ -107,3 +107,4 @@ src/          the system            eval/         question sets and checkers
 experiments/  experiments + results app.py        Streamlit app
 reports/      architecture, resource table, report    AI_USAGE.md   how AI was used
 ```
+
