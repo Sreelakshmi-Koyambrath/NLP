@@ -1,0 +1,32 @@
+id,verifier_all,model_answer_grade,note
+n01,accept,correct,
+n02,accept,correct,
+n03,accept,correct,
+n04,accept,correct,
+n05,accept,correct,
+n06,accept,wrong,"gave operating income (81,453) for 'profit'; gold net income 72,880; accepted = metric collision"
+n07,accept,correct,
+n08,accept,correct,
+n09,accept,correct,
+n10,accept,correct,
+n11,accept,correct,
+n12,accept,correct,
+r01,accept,correct,
+r02,accept,correct,
+r03,accept,correct,
+r04,accept,correct,
+r05,abstain,correct,matches gold; refused by NLI p=0.31 -> wrong refusal
+r06,abstain,no answer,model itself said NOT ENOUGH EVIDENCE; gold answerable (retrieval/generator gap)
+r07,accept,correct,
+r08,accept,partial,"partnership 2019 + investor right; says Microsoft 'receives' payments, gold says reciprocal"
+s01,accept,correct,
+s02,abstain,off-gold,"grounded liquid-cooling answer, not the gold (idle state / 10x efficiency); refusal acceptable"
+s03,accept,partial,60% vs 2015 correct; adds 75%-by-2030 and neutrality claims not in gold
+s04,accept,correct,
+s05,accept,partial,per-vehicle avoided CO2e from the report; misses the 37 Mt customers headline
+s06,abstain,partial,grounded in the 2019 green bond; misses the $4.7B total -> refusal arguable
+s07,accept,correct,
+s08,accept,partial,RBA + screening correct; misses audits and conflict-free minerals; NLI support came from a junk header window
+s09,abstain,correct,matches gold; NLI p=0.00 -> wrong refusal
+s10,abstain,off-gold,"talks about the FTC lawsuit, not competition; refusal helpful"
+t07,accept,wrong,says Tesla AND customers; gold: customers only

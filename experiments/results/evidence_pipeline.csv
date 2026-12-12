@@ -1,0 +1,3 @@
+system,overall,numeric_pairs,text_pairs,contra_big,contra_pct,contra_small,contra_year,entail_copy,entail_exact,entail_rounded,neutral,neutral_company,neutral_metric,neutral_year
+nli_small,0.714,0.582,0.979,0.98,1.0,0.48,0.98,1.0,1.0,0.98,0.95,0.2,0.18,0.28
+pipeline,0.993,1.0,0.979,1.0,1.0,1.0,0.98,1.0,1.0,1.0,0.95,1.0,1.0,1.0

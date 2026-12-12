@@ -1,0 +1,20 @@
+id,type,status,mode,route,seconds,answered_but_should_not,auto_hit,answer,reasons
+m01,multistep,refused,single,numeric,5.6,,False,"I can't give a reliable answer to this. Reasons: fact: the number belongs to ['MSFT'], the question names no company of the corpus","fact: the number belongs to ['MSFT'], the question names no company of the corpus"
+m02,multistep,computed,multi_step,numeric (one search per fact),0.0,,True,"Highest net income: Amazon. Values: Amazon 59,248 million USD (fiscal 2024), Tesla 7,091 million USD (fiscal 2024). Difference: 52,157 million USD.",
+m03,multistep,computed,multi_step,numeric (one search per fact),0.0,,True,"NVIDIA's revenue changed by +65.47% from fiscal 2025 (130,497 million USD) to fiscal 2026 (215,938 million USD).",
+m04,multistep,refused,single,semantic,2.6,,False,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+m05,multistep,computed,multi_step,numeric (one search per fact),0.1,,True,"Apple's research and development (R&D) expense was 8.30% of its revenue in fiscal 2025 (34,550 million USD vs 416,161 million USD).",
+m06,multistep,refused,single,numeric,2.3,,False,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+t01,trap,refused,single,semantic,2.5,,False,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+t02,trap,computed,multi_step,numeric (one search per fact),0.0,,True,"Highest revenue: Apple. Values: Apple 478,834 million USD (fiscal 2026), Microsoft 331,839 million USD (fiscal 2026). Difference: 146,995 million USD.",
+t03,trap,refused,single,semantic,2.7,,,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+t04,trap,refused,single,semantic,2.3,,False,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+t05,trap,unconfirmed,single,numeric,4.0,,True,"No, the net income reported for fiscal year 2025 is different in the two documents. In the 10-K for fiscal year 2025 [1], it is reported as 112,010,000,000.00 USD. However, the 10-K for fiscal year 2026 does not provide this specific figure [5].",
+t06,trap,verified,single,semantic,3.5,,True,"As of June 2026, 705 companies had committed to The Climate Pledge [4]. The report covers the scale and momentum of The Climate Pledge community's efforts and progress to date, as signatories work toward net-zero carbon emissions by 2040 [2].",
+t08,trap,unconfirmed,single,semantic,3.2,,,"Yes, both NVIDIA's 10-K for FY2025 [3] and its sustainability report for FY2026 [1] name TSMC and Samsung as manufacturers. [1][3]",
+u01,unanswerable,refused,single,numeric,2.3,False,,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+u02,unanswerable,refused,single,numeric,2.3,False,,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+u03,unanswerable,refused,single,semantic,2.6,False,,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+u04,unanswerable,refused,single,semantic,2.6,False,,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+u05,unanswerable,refused,single,semantic,2.6,False,,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE
+u06,unanswerable,refused,single,numeric,2.7,False,,I can't give a reliable answer to this. Reasons: model answered NOT ENOUGH EVIDENCE,model answered NOT ENOUGH EVIDENCE

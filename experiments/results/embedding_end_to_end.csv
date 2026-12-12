@@ -1,0 +1,3 @@
+dense_model,Hit@1,Hit@5,MRR@10,Recall@10,search_ms_median
+bge-small,0.71,0.806,0.752,0.871,11.3
+bge-base,0.71,0.871,0.761,0.871,9.0

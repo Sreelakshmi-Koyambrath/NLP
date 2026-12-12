@@ -10,6 +10,7 @@ Systems:
 Nothing is tuned on this set: the models are used as downloaded.
 
 Run:  python experiments/nli_experiment.py          (small model + rule)
+      python experiments/nli_experiment.py --pairs eval/nli_text_pairs.jsonl --base   (real text sentences)
       python experiments/nli_experiment.py --base   (also the base model, ~700 MB download)
 Output: experiments/results/nli_results.csv, nli_errors.csv
 """
@@ -28,7 +29,10 @@ from loaders import COMPANY_NAMES, METRIC_NAMES  # noqa: E402
 from nli import NLI  # noqa: E402
 
 LABELS = ["entailment", "contradiction", "neutral"]
-pairs = [json.loads(l) for l in open("eval/nli_pairs.jsonl", encoding="utf-8") if l.strip()]
+PAIRS_FILE = sys.argv[sys.argv.index("--pairs") + 1] if "--pairs" in sys.argv else "eval/nli_pairs.jsonl"
+TEXT = PAIRS_FILE != "eval/nli_pairs.jsonl"          # text-claim pairs: the number rule does not apply
+SUFFIX = "_text" if TEXT else ""
+pairs = [json.loads(l) for l in open(PAIRS_FILE, encoding="utf-8") if l.strip()]
 gold = [p["label"] for p in pairs]
 PAIRS = [(p["premise"], p["hypothesis"]) for p in pairs]
 
@@ -57,8 +61,8 @@ def number_rule(premise, hypothesis):
 
 
 # ------------------------------------------------------------------ run
-systems = {"number_rule": [number_rule(p, h) for p, h in PAIRS]}
-timing = {"number_rule": 0.0}
+systems = {} if TEXT else {"number_rule": [number_rule(p, h) for p, h in PAIRS]}
+timing = {} if TEXT else {"number_rule": 0.0}
 names = {"nli_small": "cross-encoder/nli-deberta-v3-small"}
 if "--base" in sys.argv:
     names["nli_base"] = "cross-encoder/nli-deberta-v3-base"
@@ -85,7 +89,7 @@ for system, pred in systems.items():
                  **by_type.to_dict()})
 res = pd.DataFrame(rows)
 Path("experiments/results").mkdir(parents=True, exist_ok=True)
-res.to_csv("experiments/results/nli_results.csv", index=False)
+res.to_csv(f"experiments/results/nli_results{SUFFIX}.csv", index=False)
 print("\n", res.to_string(index=False))
 
 err = []
@@ -93,7 +97,7 @@ for key in probs:
     for p, pred, o in zip(pairs, systems[key], probs[key]):
         if pred != p["label"]:
             err.append({"system": key, "type": p["type"], "gold": p["label"], "pred": pred,
-                        "p_pred": round(o["probs"][pred], 2), "premise": p["premise"][:70],
+                        "p_pred": round(o["probs"][pred], 2), "premise": p["premise"],
                         "hypothesis": p["hypothesis"]})
-pd.DataFrame(err).to_csv("experiments/results/nli_errors.csv", index=False)
-print(f"\n{len(err)} model errors saved to experiments/results/nli_errors.csv")
+pd.DataFrame(err).to_csv(f"experiments/results/nli_errors{SUFFIX}.csv", index=False)
+print(f"\n{len(err)} model errors saved to experiments/results/nli_errors{SUFFIX}.csv")

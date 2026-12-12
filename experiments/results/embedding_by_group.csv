@@ -1,0 +1,13 @@
+model,group,n,dense_MRR@10,hybrid_MRR@10
+bge-small,n,12,0.847,1.0
+bge-small,r,8,0.667,0.658
+bge-small,s,10,0.339,0.406
+bge-small,t,1,0.25,0.25
+minilm-l6,n,12,0.522,0.85
+minilm-l6,r,8,0.49,0.768
+minilm-l6,s,10,0.212,0.283
+minilm-l6,t,1,0.0,0.143
+bge-base,n,12,1.0,1.0
+bge-base,r,8,0.633,0.875
+bge-base,s,10,0.28,0.392
+bge-base,t,1,0.333,0.333

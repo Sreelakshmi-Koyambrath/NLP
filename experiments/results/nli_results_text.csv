@@ -1,0 +1,3 @@
+system,overall,seconds,contra_pct,contra_year,entail_copy,neutral
+nli_small,0.979,3.7,1.0,0.98,1.0,0.95
+nli_base,0.936,2.5,1.0,0.9,1.0,0.88

@@ -1,0 +1,4 @@
+model,dims,max_tokens,truncated_chunks,build_s,chunks_per_s,query_ms_median,index_MB,peak_gpu_MB,dense_Hit@1,dense_Hit@5,dense_MRR@10,dense_Recall@10,hybrid_Hit@1,hybrid_Hit@5,hybrid_MRR@10,hybrid_Recall@10
+bge-small,384,512,0.005,19.3,250,8.7,7.4,765,0.516,0.742,0.617,0.839,0.645,0.742,0.696,0.871
+minilm-l6,384,256,0.796,5.1,939,5.6,7.4,541,0.258,0.581,0.397,0.71,0.548,0.71,0.623,0.774
+bge-base,768,512,0.005,50.3,96,0.0,14.8,1900,0.581,0.806,0.652,0.871,0.71,0.839,0.75,0.839
