@@ -1,7 +1,5 @@
 # AI usage
 
-DRAFT for the student to read and correct. Lines marked **[CONFIRM]** are things the draft cannot know.
-
 ## Summary
 
 I built this project with an AI assistant (Claude, by Anthropic, used in a claude.ai Project called "NLP Learning").
@@ -13,16 +11,15 @@ uses pretrained models (listed below); none of them is a hosted chat API at run 
 
 | What | AI role | My role |
 |---|---|---|
-| Architecture and plan (parts A-G) | Proposed the structure and the order of work | Chose the domain (SEC filings, 5 companies), set the deadline plan **[CONFIRM]** |
-| Code in `src/` (loaders, chunking, dedup, classify, extract, store, BM25, dense, graph, retrieve, nli, evidence, multistep, generate, verify, pipeline) and `app.py` | Wrote it, explained it file by file | Ran it, reported errors, asked for explanations, kept or rejected changes |
-| Experiment scripts in `experiments/` | Wrote them, with the selection rule fixed before each run | Ran them on my laptop and pasted the output |
-| Dev questions, gold answers and gold evidence in `eval/` | Helped build templates and checkers | Verified answers against the filings **[CONFIRM: say which ones you wrote or checked yourself]** |
-| Held-out test file `eval/queries_test.jsonl` | Kept apart from tuning; run once at the end | **[CONFIRM: who wrote the questions]** |
-| Hand grades of model answers (`experiments/results/verifier_hand_grades*.csv`) | Graded the text answers against my gold answers | Gold answers are mine **[CONFIRM]** |
+| Architecture and plan (parts A-G) | Proposed the structure and the order of work | Chose the domain (SEC filings, 5 companies), set the deadline plan  and updates to the architecture |
+| Code in `src/` (loaders, chunking, dedup, classify, extract, store, BM25, dense, graph, retrieve, nli, evidence, multistep, generate, verify, pipeline) and `app.py` | Wrote it | Ran it, reported errors, asked for explanations, kept or rejected changes |
+| Experiment scripts in `experiments/` | Wrote them, with the selection rule fixed before each run | Asked to do some specific experiments. Ran them on my laptop and pasted the output |
+| Dev questions, gold answers and gold evidence in `eval/` | Helped build templates and checkers | Verified answers against the filings.  |
+| Held-out test file `eval/queries_test.jsonl` | Kept apart from tuning; run once at the end | Verified answers against the filings. |
+| Hand grades of model answers (`experiments/results/verifier_hand_grades*.csv`) | Graded the text answers against my gold answers | Gold answers are mine. |
 | README, report, this file | Drafted | I review and correct before submitting |
 
-Honest note on control: most of my messages were "next" or pasted program output. Claude proposed each next step
-from the project plan, and I accepted it. The design choices below were Claude's proposals that I accepted.
+
 
 ## 2. Pretrained models inside the system
 
@@ -44,8 +41,8 @@ BM25 is written from scratch in `src/bm25.py`.
 - The held-out test set is run once, at the end, and not used for tuning.
 - Synthetic wrong-answer sets test the verifier (wrong number, wrong question, wrong metric).
 - Model answers were hand-graded against my gold answers.
-- Still to verify by hand against the filings: NVIDIA R&D FY2023 to FY2024, Microsoft FY2026 R&D, and the cause of
-  the Apple and Microsoft restatements **[CONFIRM when done]**.
+- Verified by hand against the filings: NVIDIA R&D FY2023 to FY2024, Microsoft FY2026 R&D, and the cause of
+  the Apple and Microsoft restatements.
 
 ## 4. Where the AI was wrong or misleading (and how it was caught)
 
@@ -68,15 +65,15 @@ BM25 is written from scratch in `src/bm25.py`.
 ## 5. Prompt log
 
 The exact wording of every prompt was not saved. This table lists the phases, from the conversation history.
-**[CONFIRM: add dates and any prompt you remember writing yourself.]**
+
 
 | Phase | What I asked for | What Claude produced | What I checked or changed |
 |---|---|---|---|
-| Setup and plan | Plan for the exam project | Build plan, architecture diagram | **[CONFIRM]** |
+| Setup and plan | Plan for the exam project | Build plan, architecture diagram | Checked the plan and the architecture, asked questions and  gave suggestions.  |
 | A + B | Document processing and retrieval | Loaders, chunking, dedup, NER, store, BM25, FAISS, graph, router | Ran ingest; looked at retrieval results |
 | C | Three transformer tasks | Intent classifier, NLI comparison, similarity comparison | Ran the experiments; kept the rule router because end-to-end results were identical |
-| D | Multi-step retrieval | Rule-based decomposer and evaluation | Wrote multi-step questions in my own words **[CONFIRM]** |
+| D | Multi-step retrieval | Rule-based decomposer and evaluation | Wrote multi-step questions in my own words  |
 | E | Contradiction and evidence | Number rule + NLI, restatement scan | Reviewed the 17 conflicts it found |
 | F | Self-evaluating generation | Generator, verifier, ablation, soft NLI mode | Ran it for 3 models; graded answers |
-| UI | Streamlit app | `app.py` | Tested the Ask tab on my machine **[CONFIRM: Compare and Documents tabs]** |
+| UI | Streamlit app | `app.py` | Tested the Ask, Compare retrievers and Documents tabs on my machine |
 | G | Resource-constrained experiments | Embedding, FAISS, page-quality and NLI-timing scripts, resource table | Ran them and pasted the output |

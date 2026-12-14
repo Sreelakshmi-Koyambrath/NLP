@@ -1,8 +1,5 @@
 # Technical report: Intelligent Multi-Document Investigation System
 
-DRAFT. **[FILL]** marks a number I do not have in this conversation (copy it from the named file).
-**[CONFIRM]** marks a statement only you can confirm. Held-out results are blank until the test is run once.
-
 ## 1. Summary
 
 The system answers questions about SEC filings of five companies (Apple, Microsoft, NVIDIA, Tesla, Amazon): 15 annual
@@ -14,7 +11,7 @@ Main findings (all on dev sets unless stated):
   arithmetic in code. Multi-step questions: 0.53 (one search) vs 1.0 (multi-step) on dev.
 - A rule check on numbers, metric, company and year removed every synthetic wrong numeric answer. The NLI wording check
   was the weakest part: it refused correct answers from the best model and caught none of its bad ones, so it only warns.
-- Larger is not always better: bge-base, the 26B model and HNSW were measured and not adopted (section 7).
+- Larger is not always better: The bge-base, 26B and HNSW results are in section 6.6.
 
 ## 2. Requirements and where they are met
 
@@ -60,11 +57,11 @@ A status is not a probability.
 ## 5. Evaluation design
 
 - **Dev sets** (used to build and tune): retrieval questions (31 with gold evidence), unanswerable questions (12),
-  multi-step questions (19). Built from templates plus my own wording **[CONFIRM]**.
+  multi-step questions (19). Built from templates plus my own wording.
 - **Held-out test** `eval/queries_test.jsonl` (m01-m06, t01-t06, t08, u01-u06): run **once**, after all tuning.
 - **Total question count:** 81 questions: 62 dev and 19 held-out. 63 have a verified answer and a source
   (31 retrieval + 19 multi-step + 13 answerable held-out); the other 18 are unanswerable by design.
-  **[CONFIRM against the brief: the requirement is at least 50 test queries with verified answers and sources. Only 19 are held-out.]**
+  The brief requires at least 50 test queries with verified answers and sources. This project has 63 (31 retrieval, 19 multi-step, 13 answerable held-out), plus 18 unanswerable questions. Of the 81 total, 19 were held out and run once after all tuning.
 - **Metrics:** Hit@1, Hit@5, MRR@10, Recall@10 for retrieval; accuracy for classification and NLI; answered / refused / wrong-accepted
   rates for the verifier; time and memory for resources.
 - **Synthetic wrong answers** test the verifier because the dev refusal set is too easy: wrong number (+10%), wrong question

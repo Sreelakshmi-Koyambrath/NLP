@@ -4,7 +4,6 @@ Ask questions about company filings. The system finds the evidence, answers, and
 Domain: SEC EDGAR filings of five companies (Apple, Microsoft, NVIDIA, Tesla, Amazon).
 Everything runs locally: no hosted AI service is called.
 
-DRAFT. Lines marked **[CONFIRM]** need your input before you submit.
 
 ## What it does
 
@@ -36,7 +35,7 @@ Tested on Windows 11, Python 3.12, NVIDIA RTX 5070 laptop GPU. Fresh-install tes
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt          # [CONFIRM: file exists; create it with `pip freeze > requirements.txt`]
+pip install -r requirements.txt          
 python -m spacy download en_core_web_sm
 ```
 
@@ -57,7 +56,7 @@ python src/dense.py build
 ```
 
 The PDFs (sustainability and impact reports) are **not redistributed** in this repo.
-Download them from the companies' websites into `data/raw/pdf/` **[CONFIRM: exact files and URLs, see `data/README.md`]**.
+Download them from the companies' websites into `data/raw/pdf/` .
 The filings and CSVs come from SEC EDGAR (public domain).
 
 ## Run
@@ -76,7 +75,6 @@ python experiments/verifier_experiment.py --model qwen2.5:7b    # verifier ablat
 ```
 
 The **held-out test** (`eval/queries_test.jsonl`) is run once, after all tuning, and is never used to choose settings.
-**[CONFIRM: fill in held-out results below after the run.]**
 
 ## Dev results (not held-out; read the caveats)
 
@@ -88,7 +86,7 @@ The **held-out test** (`eval/queries_test.jsonl`) is run once, after all tuning,
 - **Part G decisions:** keep bge-small (bge-base gained 0.009 MRR@10); keep exact FAISS search (HNSW helps beyond about 50k chunks);
   keep the 0.35 page threshold; keep nli-deberta-v3-small; qwen2.5:7b is the default answer model.
 
-**Held-out test:** _to be filled in_.
+Held-out test (19 questions, run once on 12 Dec 2026, after the predictions were written down). Retrieval on the 13 answerable questions: Hit@1 0.46, Hit@5 0.77, MRR@10 0.590, Recall@10 0.67 (dev: 0.71 / 0.81 / 0.752 / 0.87). End to end: 4 fully correct, 3 partial, 6 refused, and no wrong answer shown in the first run; all 6 unanswerable questions were refused. After a scope-check fix made post-test (so tuned on test), question t05 became a wrong answer shown with an Unconfirmed warning. The system is cautious, not complete. Details are in reports/report.md, section 6.7.
 
 ## Limitations
 
