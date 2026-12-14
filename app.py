@@ -11,12 +11,14 @@ Tabs:
 Everything else (retrieval, multi-step, generation, verification) lives in src/pipeline.py.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
@@ -90,8 +92,20 @@ tab_ask, tab_cmp, tab_docs = st.tabs(["Ask", "Compare retrievers", "Documents"])
 # ------------------------------------------------------------------ tab 1: ask
 with tab_ask:
     st.subheader("Ask a question about the documents")
-    ex = st.selectbox("Examples", ["(type your own)"] + EXAMPLES)
-    question = st.text_input("Question", value="" if ex.startswith("(") else ex, key=f"q_{ex}")
+    question = st.text_input("Question", key="q_text",
+                             placeholder="Type your question, or click the arrow to pick a suggestion")
+    # Attach the browser's own suggestion dropdown (an HTML datalist) to the Question box,
+    # so the same box can be typed in, edited, or filled from the list.
+    components.html(
+        "<script>(function(){var d=window.parent.document;"
+        "function go(){var l=d.getElementById('q-suggestions');"
+        "if(!l){l=d.createElement('datalist');l.id='q-suggestions';"
+        "(" + json.dumps(EXAMPLES) + ").forEach(function(t){var o=d.createElement('option');o.value=t;l.appendChild(o);});"
+        "d.body.appendChild(l);}"
+        "var i=d.querySelector('input[aria-label=Question]');"
+        "if(i&&i.getAttribute('list')!=='q-suggestions'){i.setAttribute('list','q-suggestions');}}"
+        "go();new MutationObserver(go).observe(d.body,{childList:true,subtree:true});})();</script>",
+        height=0)
     if st.button("Ask", type="primary", disabled=not question.strip()):
         try:
             pipe = get_pipeline(model, nli_mode, k)
